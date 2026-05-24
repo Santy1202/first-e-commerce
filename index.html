@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ua">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS — Преміальна Техніка</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+<header id="header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="#" class="logo" onclick="showPage('home')">
+        NEX<span>US</span><sup>®</sup>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#" class="active" onclick="showPage('home'); setActive(this)">Головна</a></li>
+        <li><a href="#" onclick="showPage('catalog'); setActive(this)">Каталог</a></li>
+        <li><a href="#" onclick="scrollToDeals(); setActive(this)">Акції</a></li>
+        <li><a href="#" onclick="scrollToSection('categories-section'); setActive(this)">Категорії</a></li>
+      </ul>
+
+      <div class="nav-search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="nav-search-input" placeholder="Пошук товарів…" oninput="handleNavSearch(this.value)" />
+      </div>
+
+      <button class="cart-btn" onclick="toggleCart()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Кошик
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+
+      <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="#" onclick="showPage('home'); closeMobileNav()">🏠 Головна</a>
+  <a href="#" onclick="showPage('catalog'); closeMobileNav()">🗂 Каталог</a>
+  <a href="#" onclick="scrollToDeals(); closeMobileNav()">🔥 Акції</a>
+  <a href="#" onclick="scrollToSection('categories-section'); closeMobileNav()">📦 Категорії</a>
+</nav>
+
+<div class="toast-container" id="toast-container"></div>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h3>Ваш Кошик 🛒</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list"></div>
+  <div class="cart-footer" id="cart-footer"></div>
+</aside>
+
+<!-- Модель Замовлення -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal">
+    <h3>Оформлення Замовлення</h3>
+    <p>Заповніть свої дані, і ми негайно обробимо ваше замовлення.</p>
+    <div class="modal-fields">
+      <div>
+        <label class="field-label">ПІБ</label>
+        <input class="field-input" type="text" id="order-name" placeholder="Іван Іванов" />
+      </div>
+      <div>
+        <label class="field-label">Номер Телефону</label>
+        <input class="field-input" type="tel" id="order-phone" placeholder="+380 (XX) XXX-XX-XX" />
+      </div>
+      <div>
+        <label class="field-label">Email</label>
+        <input class="field-input" type="email" id="order-email" placeholder="ivan@example.com" />
+      </div>
+      <div>
+        <label class="field-label">Адреса Доставки</label>
+        <input class="field-input" type="text" id="order-address" placeholder="123 Головна Вулиця, Місто" />
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeOrderModal()">Скасувати</button>
+      <button class="btn-primary" onclick="submitOrder()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>
+        Підтвердити Замовлення
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Успішна Модель -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal success-modal">
+    <div class="success-icon">🎉</div>
+    <h3>Замовлення Оформлено!</h3>
+    <p>Дякуємо за покупку. Ми зв'яжемося з вами найближчим часом, щоб підтвердити деталі вашого замовлення.</p>
+    <button class="btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="closeSuccessModal()">Продовжити покупки</button>
+  </div>
+</div>
+
+<!-- Головна Сторінка -->
+<main class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="container">
+      <div class="hero-inner">
+        <!-- Hero content -->
+        <div class="hero-content">
+          <div class="hero-badge">⚡Нові надходження 2025</div>
+          <h1 class="hero-title">
+            Технології<br/>
+            <span class="line-accent">Технологічні Гаджети</span><br/>
+            <span class="line-muted">Прямо Тут.</span>
+          </h1>
+          <p class="hero-desc">
+            Відкрийте для себе новітні гаджети, преміальну електроніку та пристрої для розумного дому —
+            все це підібрано для сучасного способу життя. Безкоштовна доставка при замовленні на суму понад $99.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="showPage('catalog')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Переглянути Каталог
+            </button>
+            <button class="btn-ghost" onclick="scrollToDeals()">
+              🔥 Переглянути Пропозиції
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-val">50K+</div>
+              <div class="hero-stat-label">Products</div>
+            </div>
+            <div>
+              <div class="hero-stat-val">4.9★</div>
+              <div class="hero-stat-label">Rating</div>
+            </div>
+            <div>
+              <div class="hero-stat-val">2M+</div>
+              <div class="hero-stat-label">Customers</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero visual card -->
+        <div class="hero-visual">
+          <div class="hero-product-card">
+            <div class="hero-product-emoji" id="hero-emoji">📱</div>
+            <div class="hero-product-name" id="hero-product-name">iPhone 16 Pro Max</div>
+            <div>
+              <span class="hero-product-price" id="hero-price">$1,199</span>
+              <span class="hero-product-old" id="hero-old-price">$1,399</span>
+            </div>
+            <div class="hero-floating-chips">
+              <div class="hero-chip">🚀 Швидка доставка</div>
+              <div class="hero-chip">✅ Безкоштовна доставка</div>
+              <div class="hero-chip">🔒 2-річна гарантія</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section container reveal" id="categories-section">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <h2 class="section-title">Переглянути <span>Категорії</span></h2>
+    </div>
+    <div class="categories-grid" id="home-categories"></div>
+  </section>
+
+  <!-- POPULAR PRODUCTS -->
+  <section class="products-section container reveal" id="popular-section">
+    <div class="products-header">
+      <h2 class="section-title">Популярні <span>Товари</span></h2>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <select class="sort-select" id="home-sort" onchange="renderHomeProducts()">
+          <option value="popular">Найбільш популярні</option>
+          <option value="price-asc">Ціна: Низька → Висока</option>
+          <option value="price-desc">Ціна: Висока → Низька</option>
+        </select>
+        <button class="btn-ghost" style="padding:8px 18px;font-size:.85rem" onclick="showPage('catalog')">Переглянути всі →</button>
+      </div>
+    </div>
+    <div class="products-grid" id="home-products-grid"></div>
+  </section>
+
+  <!-- Пропозиції -->
+  <section class="deals-section container reveal" id="deals-section">
+    <div class="products-header">
+      <h2 class="section-title">Гарячі <span>Пропозиції</span></h2>
+    </div>
+    <div class="deals-grid">
+      <!-- Main deal -->
+      <div class="deal-card deal-card-main">
+        <div class="deal-emoji">💻</div>
+        <div class="deal-content">
+          <span class="deal-tag">🔥 Обмежений Час</span>
+          <h3 class="deal-title">MacBook Pro M4 — 25% Знижка</h3>
+          <p class="deal-sub">Найпотужніший ноутбук на сьогодні. Не пропустіть цю пропозицію.</p>
+          <div class="deal-timer">
+            <div class="timer-unit">
+              <div class="timer-val" id="timer-h">08</div>
+              <div class="timer-label">Годин</div>
+            </div>
+            <div class="timer-unit">
+              <div class="timer-val" id="timer-m">34</div>
+              <div class="timer-label">Хв</div>
+            </div>
+            <div class="timer-unit">
+              <div class="timer-val" id="timer-s">12</div>
+              <div class="timer-label">Сек</div>
+          </div>
+          <button class="btn-primary" onclick="addProductById(3)">
+            Оформити →
+          </button>
+        </div>
+      </div>
+      <!-- Side deal -->
+      <div class="deal-card deal-card-side">
+        <div class="deal-emoji">🎧</div>
+        <div class="deal-content">
+          <span class="deal-tag">⚡ Блискавичий розпродаж</span>
+          <h3 class="deal-title">Sony WH-1000XM6<br/>30% Знижка</h3>
+          <p class="deal-sub">Лідер галузі в шумозаглушенні.</p>
+          <button class="btn-primary" style="background:#22d3ee;box-shadow:0 4px 20px rgba(34,211,238,.35)" onclick="addProductById(7)">
+            Оформити →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section reveal">
+    <div class="container">
+      <div class="newsletter-inner">
+        <div class="newsletter-text">
+          <h3>Будьте в курсі 📬</h3>
+          <p>Отримуйте ексклюзивні пропозиції, нові надходження та технічні новини прямо на вашу електронну пошту.</p>
+        </div>
+        <div class="newsletter-form">
+          <input class="newsletter-input" type="email" placeholder="your@email.com" id="newsletter-email" />
+          <button class="btn-primary" onclick="subscribeNewsletter()">Підписатися</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">NEX<span>US</span><sup>®</sup></div>
+          <p class="footer-desc">Ваше надійне місце для придбання преміальної електроніки та передових гаджетів. Якісні товари, швидка доставка, неперевершені ціни.</p>
+          <div class="social-links">
+            <a class="social-link" href="#" title="Twitter">𝕏</a>
+            <a class="social-link" href="#" title="Instagram">📸</a>
+            <a class="social-link" href="#" title="Facebook">f</a>
+            <a class="social-link" href="#" title="YouTube">▶</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Магазин</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('catalog')">Всі товари</a></li>
+            <li><a href="#" onclick="filterCatalogByCategory('Smartphones')">Смартфони</a></li>
+            <li><a href="#" onclick="filterCatalogByCategory('Laptops')">Ноутбуки</a></li>
+            <li><a href="#" onclick="filterCatalogByCategory('TVs')">Смарт ТВ</a></li>
+            <li><a href="#" onclick="filterCatalogByCategory('Audio')">Навушники</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Компанія</h4>
+          <ul>
+            <li><a href="#">Про нас</a></li>
+            <li><a href="#">Кар'єра</a></li>
+            <li><a href="#">Прес-релізи</a></li>
+            <li><a href="#">Партнери</a></li>
+            <li><a href="#">Блог</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Підтримка</h4>
+          <ul>
+            <li><a href="#">Центр допомоги</a></li>
+            <li><a href="#">Відстежити замовлення</a></li>
+            <li><a href="#">Повернення</a></li>
+            <li><a href="#">Політика конфіденційності</a></li>
+            <li><a href="#">Контакти: <span style="color:var(--accent)">hi@nexus.com</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 NEXUS® Electronics. Всі права захищені.</p>
+        <p>Зроблено з ❤️ для любителів технологій по всьому світу.</p>
+      </div>
+    </div>
+  </footer>
+
+</main>
