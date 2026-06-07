@@ -1,0 +1,41 @@
+{
+  "products": [
+  { "id": 1, "name": "Samsung Galaxy S25 Ultra", "brand": "Samsung", "category": "Смартфони", "image": "./images/s25.png", "price": 1249, "oldPrice": 1449, "discount": 14, "rating": 4.8, "reviews": 2341, "badge": "hot", "popular": 98 },
+    { "id": 2, "name": "iPhone 16 Pro Max", "brand": "Apple", "category": "Смартфони", "image": "./images/16promax.png", "price": 1199, "oldPrice": 1399, "discount": 14, "rating": 4.9, "reviews": 5120, "badge": "hot", "popular": 99 },
+    { "id": 3, "name": "Google Pixel 9 Pro", "brand": "Google", "category": "Смартфони", "image": "./images/gpix9.png", "price": 899, "oldPrice": 999, "discount": 10, "rating": 4.7, "reviews": 1102, "badge": "new", "popular": 82 },
+    { "id": 4, "name": "OnePlus 13", "brand": "OnePlus", "category": "Смартфони", "image": "./images/op15.png", "price": 699, "oldPrice": 799, "discount": 13, "rating": 4.6, "reviews": 764, "badge": "sale", "popular": 70 },
+    { "id": 5, "name": "MacBook Pro M4 16\"", "brand": "Apple", "category": "Ноутбуки", "image": "./images/mbookpro4.png", "price": 2499, "oldPrice": 2999, "discount": 17, "rating": 4.9, "reviews": 3201, "badge": "hot", "popular": 97 },
+    { "id": 6, "name": "Dell XPS 15 (2025)", "brand": "Dell", "category": "Ноутбуки", "image": "./images/dell15.png", "price": 1799, "oldPrice": 1999, "discount": 10, "rating": 4.7, "reviews": 1540, "badge": "new", "popular": 88 },
+    { "id": 7, "name": "ASUS ROG Zephyrus G16", "brand": "ASUS", "category": "Ноутбуки", "image": "./images/Asus.png", "price": 1649, "oldPrice": 1999, "discount": 18, "rating": 4.8, "reviews": 921, "badge": "sale", "popular": 85 },
+    { "id": 8, "name": "Lenovo ThinkPad X1 Carbon", "brand": "Lenovo", "category": "Ноутбуки", "image": "./images/thinkpad.png", "price": 1549, "oldPrice": 1749, "discount": 11, "rating": 4.6, "reviews": 680, "badge": null, "popular": 74 },
+    { "id": 9, "name": "Samsung OLED 65\" QN95D", "brand": "Samsung", "category": "Телевізори", "image": "./images/samsoled.png", "price": 1999, "oldPrice": 2499, "discount": 20, "rating": 4.8, "reviews": 431, "badge": "sale", "popular": 80 },
+    { "id": 10, "name": "LG C4 OLED 55\"", "brand": "LG", "category": "Телевізори", "image": "./images/lg.png", "price": 1399, "oldPrice": 1799, "discount": 22, "rating": 4.9, "reviews": 887, "badge": "hot", "popular": 91 },
+    { "id": 11, "name": "Sony Bravia XR A95L 65\"", "brand": "Sony", "category": "Телевізори", "image": "./images/sonybravia.png", "price": 2299, "oldPrice": 2799, "discount": 18, "rating": 4.8, "reviews": 320, "badge": "new", "popular": 77 },
+    { "id": 12, "name": "Dyson V15 Detect", "brand": "Dyson", "category": "Побутова техніка", "image": "./images/dyson.png", "price": 699, "oldPrice": 799, "discount": 13, "rating": 4.7, "reviews": 2140, "badge": "hot", "popular": 89 },
+    { "id": 13, "name": "iRobot Roomba j9+", "brand": "iRobot", "category": "Побутова техніка", "image": "./images/irobot.png", "price": 799, "oldPrice": 999, "discount": 20, "rating": 4.6, "reviews": 1230, "badge": "sale", "popular": 83 },
+    { "id": 14, "name": "Instant Pot Pro Plus", "brand": "Instant", "category": "Побутова техніка", "image": "./images/isntpot.png", "price": 199, "oldPrice": 249, "discount": 20, "rating": 4.5, "reviews": 4201, "badge": null, "popular": 75 },
+    { "id": 15, "name": "Sony WH-1000XM6", "brand": "Sony", "category": "Аудіо", "image": "./images/WH1000XM6.png", "price": 349, "oldPrice": 499, "discount": 30, "rating": 4.9, "reviews": 6100, "badge": "hot", "popular": 96 },
+    { "id": 16, "name": "Apple AirPods Pro 3", "brand": "Apple", "category": "Аудіо", "image": "./images/airpods.png", "price": 279, "oldPrice": 309, "discount": 10, "rating": 4.8, "reviews": 8900, "badge": "new", "popular": 95 },
+    { "id": 17, "name": "Bose QuietComfort Ultra", "brand": "Bose", "category": "Аудіо", "image": "./images/Bosequiet.png", "price": 429, "oldPrice": 499, "discount": 14, "rating": 4.7, "reviews": 2300, "badge": "sale", "popular": 84 },
+    { "id": 18, "name": "JBL Flip 7 Speaker", "brand": "JBL", "category": "Аудіо", "image": "./images/jblflip7.png", "price": 129, "oldPrice": 159, "discount": 19, "rating": 4.6, "reviews": 3420, "badge": null, "popular": 79 },
+    { "id": 19, "name": "Apple Watch Ultra 3", "brand": "Apple", "category": "Аксесуари", "image": "./images/applewatch.png", "price": 799, "oldPrice": 899, "discount": 11, "rating": 4.8, "reviews": 1870, "badge": "new", "popular": 90 },
+    { "id": 20, "name": "Samsung Galaxy Watch 7", "brand": "Samsung", "category": "Аксесуари", "image": "./images/galaxy-watch.png", "price": 299, "oldPrice": 349, "discount": 14, "rating": 4.6, "reviews": 1100, "badge": null, "popular": 72 },
+    { "id": 21, "name": "MagSafe Charger 30W", "brand": "Apple", "category": "Аксесуари", "image": "./images/magsafe.png", "price": 49, "oldPrice": 59, "discount": 17, "rating": 4.4, "reviews": 5640, "badge": null, "popular": 65 },
+    { "id": 22, "name": "Anker PowerBank 26800", "brand": "Anker", "category": "Аксесуари", "image": "./images/anker.png", "price": 79, "oldPrice": 99, "discount": 20, "rating": 4.7, "reviews": 7230, "badge": "sale", "popular": 81 },
+    { "id": 23, "name": "PlayStation 5 Pro", "brand": "Sony", "category": "Геймінг", "image": "./images/ps5.png", "price": 699, "oldPrice": 799, "discount": 13, "rating": 4.9, "reviews": 9900, "badge": "hot", "popular": 99 },
+    { "id": 24, "name": "Xbox Series X — 2TB", "brand": "Microsoft", "category": "Геймінг", "image": "./images/xbox.png", "price": 649, "oldPrice": 749, "discount": 13, "rating": 4.8, "reviews": 4210, "badge": "sale", "popular": 87 },
+    { "id": 25, "name": "Sony A7 V Mirrorless", "brand": "Sony", "category": "Камери", "image": "./images/sonya7.png", "price": 3299, "oldPrice": 3699, "discount": 11, "rating": 4.9, "reviews": 880, "badge": "new", "popular": 78 },
+    { "id": 26, "name": "DJI Mini 4K Drone", "brand": "DJI", "category": "Камери", "image": "./images/drone.png", "price": 799, "oldPrice": 999, "discount": 20, "rating": 4.7, "reviews": 1540, "badge": "sale", "popular": 76 }
+  ],
+  "categories": [
+    { "name": "Всі", "image": "./images/all.png" },
+    { "name": "Смартфони", "image": "./images/smartphones.png" },
+    { "name": "Ноутбуки", "image": "./images/laptops.png" },
+    { "name": "Телевізори", "image": "./images/tvs.png" },
+    { "name": "Побутова техніка", "image": "./images/appliances.png" },
+    { "name": "Аудіо", "image": "./images/audio.png" },
+    { "name": "Аксесуари", "image": "./images/accessories.png" },
+    { "name": "Геймінг", "image": "./images/gaming.png" },
+    { "name": "Камери", "image": "./images/cameras.png" }
+  ]
+}
